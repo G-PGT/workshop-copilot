@@ -1,0 +1,214 @@
+/* Variáveis CSS para tema (cores primárias e secundárias) */
+:root {
+  --bg: #f8f9ff;
+  --card: #fff;
+  --text: #212121;
+  --muted: #6f7a9f;
+  --primary: #5b65ff;
+  --secondary: #fff;
+}
+
+/* Reset de estilos padrão do navegador */
+* { box-sizing: border-box; }
+
+/* Estilo do corpo principal */
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  /* Fundo gradiente radial para efeito visual atraente */
+  background: radial-gradient(circle at top left, #f5f7ff 0%, #e5e9ff 45%, #f5f7ff 100%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Contêiner principal da aplicação Pomodoro */
+.pomodoro-app {
+  width: min(100%, 420px);
+  margin: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+/* Estilo dos cards (timer e estatísticas) */
+.card {
+  background: var(--card);
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(71, 89, 150, 0.16);
+  padding: 20px;
+}
+
+/* Estilos headings (títulos) */
+.timer-card h1,
+.stats-card h2 {
+  margin: 0 0 16px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* Texto de status (ex: "Pronto", "Trabalhando", etc.) */
+.status {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Contenedor do anel circular do timer */
+.timer-ring-wrap {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 0 auto;
+}
+
+.sombrero {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  pointer-events: none;
+  opacity: 0.75;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.sombrero.fiestay {
+  transform: translateX(-50%) rotate(-5deg) scale(1.2);
+  opacity: 1;
+  animation: sombrero-bounce 1.2s infinite;
+}
+
+@keyframes sombrero-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(-5deg) scale(1.2); }
+  50% { transform: translateX(-50%) translateY(-8px) rotate(-8deg) scale(1.25); }
+}
+
+/* Anel que mostra progresso com gradiente cônico */
+/* O progresso é atualizado via JavaScript alterando o background */
+.timer-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  /* Começa com 0% preenchido (azul) e resto cinza-claro */
+  background: conic-gradient(#5b65ff 0deg, #5b65ff 0deg, #e7e9ff 0deg, #e7e9ff 360deg);
+  transition: background 0.2s linear;
+}
+
+/* Centro do anel, contendo a exibição do tempo */
+.timer-center {
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 4px 16px rgba(37, 51, 117, 0.08);
+}
+
+/* Exibição do tempo em formato MM:SS */
+#time-display {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #2b3087;
+}
+
+.controls {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  min-width: 110px;
+}
+
+.btn.primary {
+  background: linear-gradient(140deg, #5b65ff, #7987ff);
+  color: #fff;
+}
+
+.btn.secondary {
+  background: #fff;
+  color: #5b65ff;
+  border: 2px solid #5b65ff;
+}
+
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 99;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: red;
+  opacity: 0;
+  border-radius: 50%;
+  animation: confetti-fall 1.8s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(260px) translateX(var(--confetti-dx, 0px)) rotate(720deg) scale(0.8); opacity: 0; }
+}
+
+.trumpet {
+  position: absolute;
+  font-size: 1.4rem;
+  opacity: 0;
+  animation: trumpet-fly 1.8s linear forwards;
+}
+
+@keyframes trumpet-fly {
+  0% { transform: translateX(-20px) translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateX(100vw) translateY(-60px) rotate(20deg); opacity: 0; }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat-item {
+  background: #f7f9ff;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.stat-value {
+  font-weight: 800;
+  font-size: 1.8rem;
+  color: #4753a2;
+}
+
+.stat-label {
+  color: var(--muted);
+  display: block;
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .timer-ring-wrap {
+    width: 200px;
+    height: 200px;
+  }
+  #time-display {
+    font-size: 3rem;
+  }
+}
