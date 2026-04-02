@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <!-- Codificação de caracteres UTF-8 para suporte a acentos e caracteres especiais -->
+  <meta charset="UTF-8" />
+  <!-- Configuração viewport para responsividade em dispositivos móveis -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Timer</title>
+  <!-- Importar estilos CSS -->
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <!-- Aplicação principal Pomodoro -->
+  <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+  <main class="pomodoro-app">
+    <!-- Card principal do timer -->
+    <section class="card timer-card">
+      <h1>ポモドーロタイマー</h1>
+      <!-- Status atual do timer (pronto, trabalhando, descansando, etc.) -->
+      <p id="status" class="status">Pronto</p>
+      <!-- Anel circular de progresso com contador central -->
+      <div class="timer-ring-wrap">        
+        <!-- Sombrero visível encima do timer -->
+        <div id="sombrero" class="sombrero" aria-hidden="true">🎩</div>
+        <!-- Anel que mostra progresso com gradiente cônico -->
+        <div id="timer-ring" class="timer-ring"></div>
+        <!-- Centro do anel com exibição do tempo em formato MM:SS -->
+        <div class="timer-center">
+          <span id="time-display">25:00</span>
+        </div>
+      </div>
+
+      <!-- Controles para iniciar e resetar o timer -->
+      <div class="controls">
+        <button id="start-btn" class="btn primary">Iniciar</button>
+        <button id="reset-btn" class="btn secondary">Reiniciar</button>
+      </div>
+      <div class="controls">
+        <button id="fiesta-btn" class="btn secondary">Mode Fiesta</button>
+      </div>
+    </section>
+
+    <!-- Card com estatísticas do dia -->
+    <section class="card stats-card">
+      <h2>Hoje</h2>
+      <div class="stats-grid">
+        <!-- Número de sessões Pomodoro completadas -->
+        <div class="stat-item">
+          <span id="completed-sessions" class="stat-value">0</span>
+          <span class="stat-label">Completo</span>
+        </div>
+        <!-- Total de minutos focados no trabalho -->
+        <div class="stat-item">
+          <span id="focused-minutes" class="stat-value">0</span>
+          <span class="stat-label">min de foco</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Carregar script principal do Pomodoro -->
+  <script src="/static/js/pomodoro.js"></script>
+</body>
+</html>
